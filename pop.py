@@ -1,49 +1,54 @@
-print('gestion pass word')
+print('list du products')
 
-def add():
-    user = input('entre un user: ')
-    pw = input('entre un pw: ')
-    with open('pw.txt','a') as f:
-        f.write(f'{user}|{pw}\n')
+products = []
 
-def view():
-    with open('pw.txt','r') as f:
-        lines = f.readlines()
-        if lines:
-            for line in lines:
-                print(line.strip())
-        else:
-            print('vide')
 
-def eff():
-    with open('pw.txt','w') as f:
-        pass
+def ajouter_prd():
+    nom = input('entre nom product: ')
+    quantity = int(input('entre nombre quantity: '))
+    prix = float(input('entre le prix: '))
 
-def dell():
-    user_del = input('entre user avec delte: ')
-    with open('pw.txt','r') as f:
-        lines = f.readlines()
-    with open('pw.txt','w') as f:
-        for line in lines:
-            user, pw = line.strip().split('|')
-            if user != user_del:
-                f.write(line)
-    if not lines:
-        print('aucun user')
+    product = {
+    'nom':nom,
+    'quantity':quantity,
+    'prix':prix
+    }
+
+    products.append(product)
+    print('bien ajouter')
+
+def afficher_prd():
+    if len(products) == 0:
+        print('aucun product')
     else:
-        print('bien supp')
+        for i,p in enumerate(products,1):
+            print(f'{i}-Nom: {p['nom']}, Quantity: {p['quantity']}, Prix: {p['prix']} dh')
+
+def supprimer_prd():
+    afficher_prd()
+    if len(products) == 0:
+        return
+    while True:
+        choix = int(input('entre choix supprimer du product: '))
+        if 0 < choix <= len(products):
+            products.pop(choix-1)
+            print('bien supprimer')
+            break
+        else:
+            print('invalid encore fois ')
 
 while True:
-    answer = input('entre add or view or effacer or del par user or (q=quit): ').lower()
-    if answer == 'q':
-        quit()
-    elif answer == 'add':
-        add()
-    elif answer == 'view':
-        view()
-    elif answer == 'eff':
-        eff()
-    elif answer == 'del':
-        dell()
+    option = input('choisir 1:ajouter 2:afficher 3:supprimer 4:quitter: ')
+
+    if option == '1':
+        ajouter_prd()
+    elif option == '2':
+        afficher_prd()
+    elif option == '3':
+        supprimer_prd()
+    elif option == '4':
+        break
     else:
-        print('invalid')
+        print('invalid le choix')
+
+
